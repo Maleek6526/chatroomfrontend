@@ -9,7 +9,7 @@ function App() {
   const handleJoin = async () => {
     if (!username) return;
     try {
-      const res = await axios.post('http://localhost:5000/api/users', { username });
+      const response = await axios.post(`${process.env.VITE_BACKEND_URL || 'https://your-backend.onrender.com'}/api/users`, { username });
       setUser(res.data);
     } catch (err) {
       console.error(err);

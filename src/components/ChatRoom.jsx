@@ -4,7 +4,7 @@ import EmojiPicker from 'emoji-picker-react';
 import { Menu, ArrowDown, Smile } from 'lucide-react';
 import io from 'socket.io-client';
 
-const socket = io('http://localhost:5000');
+const socket = io(process.env.VITE_BACKEND_URL || 'https://your-backend.onrender.com'); // Use env var for deployment
 const notificationSound = new Audio('/notification.mp3'); // Optional: Place in frontend/public/
 
 function ChatRoom({ user }) {
